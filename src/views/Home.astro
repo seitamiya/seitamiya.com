@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PostDate from '../components/PostDate.astro';
+import { localePrefix, t, type Locale } from '../i18n';
+import { getPosts } from '../posts';
+
+const { lang } = Astro.props as { lang: Locale };
+const posts = await getPosts(lang);
+---
+<Base lang={lang}>
+  <h1>{t[lang].posts}</h1>
+  <ul class="posts">
+    {posts.map(({ post, slug }) => (
+      <li>
+        <PostDate date={post.data.date} lang={lang} />
+        <a href={`${localePrefix(lang)}/posts/${slug}/`}>{post.data.title}</a>
+      </li>
+    ))}
+  </ul>
+</Base>

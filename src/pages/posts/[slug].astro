@@ -1,18 +1,7 @@
 ---
-import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import PostDate from '../../components/PostDate.astro';
+import Post from '../../views/Post.astro';
+import { getPostPaths } from '../../posts';
 
-export async function getStaticPaths() {
-  const posts = await getCollection('posts');
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
-}
-
-const { post } = Astro.props;
-const { Content } = await render(post);
+export const getStaticPaths = () => getPostPaths('en');
 ---
-<Base title={post.data.title}>
-  <h1>{post.data.title}</h1>
-  <PostDate date={post.data.date} />
-  <Content />
-</Base>
+<Post {...Astro.props} />
