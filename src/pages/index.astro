@@ -1,18 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import PostDate from '../components/PostDate.astro';
-
-const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
+import Home from '../views/Home.astro';
 ---
-<Base>
-  <h1>Posts</h1>
-  <ul class="posts">
-    {posts.map((post) => (
-      <li>
-        <PostDate date={post.data.date} />
-        <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-      </li>
-    ))}
-  </ul>
-</Base>
+<Home lang="en" />

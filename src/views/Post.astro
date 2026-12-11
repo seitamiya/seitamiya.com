@@ -1,0 +1,23 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostDate from '../components/PostDate.astro';
+import { localePrefix, type Locale } from '../i18n';
+
+const { post, slug, lang, translations } = Astro.props as {
+  post: CollectionEntry<'posts'>;
+  slug: string;
+  lang: Locale;
+  // Locales that have a post with the same slug.
+  translations: Locale[];
+};
+const { Content } = await render(post);
+const alternates = Object.fromEntries(
+  translations.map((l) => [l, `${localePrefix(l)}/posts/${slug}/`]),
+);
+---
+<Base title={post.data.title} lang={lang} alternates={alternates}>
+  <h1>{post.data.title}</h1>
+  <PostDate date={post.data.date} lang={lang} />
+  <Content />
+</Base>
