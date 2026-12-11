@@ -1,8 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const restaurants = [
+  { name: 'Hyottoko', area: 'Ningyocho', url: 'https://maps.app.goo.gl/j1t7fV78oXDHHFkA7' },
+  { name: 'Reikyo', area: 'Shibuya', url: 'https://maps.app.goo.gl/SEThCas2MU5tGgdS7' },
+  { name: 'Seisuien', area: 'Shimoda', url: 'https://maps.app.goo.gl/RaPaPkwEjMKs4mJz7' },
+  { name: 'Oedo', area: 'Okachimachi', url: 'https://maps.app.goo.gl/FC87x39kydzHpeAs5' },
+  { name: 'Hacienda', area: 'Daikanyama', url: 'https://maps.app.goo.gl/AXx7xgzAS84Z3skr9' },
+  { name: 'Craze', area: 'Nakameguro', url: 'https://maps.app.goo.gl/rETf2EPHuW5mBiFY6' },
+];
 ---
 <Base title="About">
   <img src="/seita.png" alt="Seita Miyamoto" width="160" height="160" />
   <p>I live in Tokyo and run <a href="https://tacoms-inc.com" target="_blank">tacoms</a>, where we help Japan's restaurants become wildly profitable and thrive on a global stage.</p>
   <p>I enrolled at the University of Tokyo in 2018, but soon got hooked on virtual reality and startups, working at several of them. Then I dropped out and founded tacoms in 2019 to build a "Japanese DoorDash." After delivering a lot of orders, we pivoted to backing restaurants themselves.</p>
+  <h2>Restaurants I love</h2>
+  <ul>
+    {restaurants.map((r) => (
+      <li><a href={r.url} target="_blank">{r.name}</a> ({r.area})</li>
+    ))}
+  </ul>
 </Base>

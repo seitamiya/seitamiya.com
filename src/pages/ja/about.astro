@@ -1,6 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
+
+const restaurants = [
+  { name: 'やきとん ひょっとこ', area: '人形町', url: 'https://maps.app.goo.gl/j1t7fV78oXDHHFkA7' },
+  { name: '麗郷', area: '渋谷', url: 'https://maps.app.goo.gl/SEThCas2MU5tGgdS7' },
+  { name: '焼肉 成翠園', area: '下田', url: 'https://maps.app.goo.gl/RaPaPkwEjMKs4mJz7' },
+  { name: '回転寿司 大江戸', area: '御徒町', url: 'https://maps.app.goo.gl/FC87x39kydzHpeAs5' },
+  { name: 'アシエンダ デル シエロ', area: '代官山', url: 'https://maps.app.goo.gl/AXx7xgzAS84Z3skr9' },
+  { name: '麺屋 栩羚厨', area: '中目黒', url: 'https://maps.app.goo.gl/rETf2EPHuW5mBiFY6' },
+];
 ---
 <Base title="About" lang="ja">
-  <p>宮本晴太です。東京を拠点に、<a href="https://tacoms-inc.com" target="_blank">tacoms</a> の代表をしています。</p>
+  <img src="/seita.png" alt="宮本晴太" width="160" height="160" />
+  <p>東京に住み、<a href="https://tacoms-inc.com" target="_blank">tacoms</a> を経営しています。日本の飲食店が大きな利益を生み出し、世界で繁栄するための手伝いをしています。</p>
+  <p>2018年に東京大学に入学しましたが、すぐにバーチャルリアリティとスタートアップにのめり込み、いくつかのスタートアップで働きました。その後大学を中退し、2019年に「日本版DoorDash」を目指して tacoms を創業。たくさんの注文を配達したのち、飲食店そのものを支える事業へとピボットしました。</p>
+  <h2>好きなお店</h2>
+  <ul>
+    {restaurants.map((r) => (
+      <li><a href={r.url} target="_blank">{r.name}</a>（{r.area}）</li>
+    ))}
+  </ul>
 </Base>
