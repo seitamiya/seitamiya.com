@@ -1,16 +1,21 @@
 # seitamiya.com
 
-About Seita Miyamoto
+Personal site of Seita Miyamoto. Built with [Astro](https://astro.build) and deployed to Cloudflare Workers (static assets).
 
-## Languages
+## Development
 
-English is the default and is served at the root (`/`, `/about/`, `/posts/<slug>/`).
-Japanese is served under `/ja/`. The `EN / JP` switch in the header links to the same page in the other language.
+```sh
+npm install
+npm run dev
+```
 
-Posts:
+Pushing to `main` builds and deploys via GitHub Actions (`.github/workflows/deploy.yml`). `npm run deploy` deploys manually.
+
+## Posts
 
 - English: `src/content/posts/en/<slug>.md` → `/posts/<slug>/`
 - Japanese: `src/content/posts/ja/<slug>.md` → `/ja/posts/<slug>/`
 
-Use the same `<slug>` for a post and its translation so the switch links between them.
-If a post has no translation, the switch goes to the other language's home.
+Frontmatter: `title`, `date`, and optional `draft: true` (shown in `npm run dev`, left out of production builds).
+
+Use the same `<slug>` for a post and its translation so the `EN / JP` switch in the footer links between them. If a post has no translation, the switch goes to the other language's home. The About page is English only.

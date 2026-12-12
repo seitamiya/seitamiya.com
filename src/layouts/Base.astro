@@ -2,7 +2,7 @@
 import '@fontsource-variable/newsreader/wght.css';
 import fontUrl from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 
-import { locales, localeLabel, localePrefix, switchPath, t, type Locale } from '../i18n';
+import { locales, localeLabel, localePrefix, switchPath, type Locale } from '../i18n';
 
 const { title, lang = 'en', alternates } = Astro.props as {
   title?: string;
@@ -11,7 +11,7 @@ const { title, lang = 'en', alternates } = Astro.props as {
   // at the same path; a missing locale falls back to that locale's home.
   alternates?: Partial<Record<Locale, string>>;
 };
-const name = t[lang].name;
+const name = 'Seita Miyamoto';
 const pageTitle = title ? `${title} — ${name}` : name;
 const prefix = localePrefix(lang);
 const path = Astro.url.pathname;
@@ -47,9 +47,6 @@ const hasPage = (to: Locale) => !alternates || to in alternates;
       .name, h1 { font-size: 19px; font-weight: 600; margin: 0; }
       h2, h3 { font-size: 1em; margin: 2em 0 0.6em; }
       img { max-width: 100%; }
-      .about { display: flow-root; }
-      .portrait { display: block; margin-bottom: 1em; }
-      @media (min-width: 640px) { .portrait { float: right; width: 180px; height: 180px; margin: 0.3em 0 1em 32px; } }
       pre { overflow-x: auto; font-size: 14px; }
       .posts { list-style: none; padding: 0; margin: 0.6em 0 0; }
       .posts li { display: flex; gap: 1.2em; margin-bottom: 0.3em; }
@@ -62,7 +59,7 @@ const hasPage = (to: Locale) => !alternates || to in alternates;
     <header>
       <a class="name" href={`${prefix}/`}>{name}</a>
       <nav>
-        <a href="/about/">{t[lang].about}</a>
+        <a href="/about/">About</a>
       </nav>
     </header>
     <slot />
