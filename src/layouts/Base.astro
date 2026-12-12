@@ -55,29 +55,30 @@ const hasPage = (to: Locale) => !alternates || to in alternates;
       .posts li { display: flex; gap: 1.2em; margin-bottom: 0.3em; }
       .posts time { min-width: 5em; flex-shrink: 0; }
       footer { margin-top: 72px; display: flex; gap: 1em; }
+      footer .lang { margin-left: auto; }
     </style>
   </head>
   <body>
     <header>
       <a class="name" href={`${prefix}/`}>{name}</a>
       <nav>
-        <a href={`${prefix}/about/`}>{t[lang].about}</a>
-        <span class="lang">
-          {locales.map((l, i) => (
-            <>
-              {i > 0 && <span class="sep"> / </span>}
-              {l === lang
-                ? <span aria-current="true">{localeLabel[l]}</span>
-                : <a href={hrefFor(l)} hreflang={l} lang={l}>{localeLabel[l]}</a>}
-            </>
-          ))}
-        </span>
+        <a href="/about/">{t[lang].about}</a>
       </nav>
     </header>
     <slot />
     <footer>
       <a href="https://x.com/seitamiya" target="_blank">X</a>
       <a href="https://github.com/seitamiya" target="_blank">GitHub</a>
+      <span class="lang">
+        {locales.map((l, i) => (
+          <>
+            {i > 0 && <span class="sep"> / </span>}
+            {l === lang
+              ? <span aria-current="true">{localeLabel[l]}</span>
+              : <a href={hrefFor(l)} hreflang={l} lang={l}>{localeLabel[l]}</a>}
+          </>
+        ))}
+      </span>
     </footer>
   </body>
 </html>
