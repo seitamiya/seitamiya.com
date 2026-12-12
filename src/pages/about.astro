@@ -2,14 +2,23 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="About" alternates={{ en: "/about/" }}>
-  <div class="about">
+  <section class="about">
+    <h2>About</h2>
     <img class="portrait" src="/seita.png" alt="Seita Miyamoto" width="160" height="160" />
     <p>Born in 1999, I live in Tokyo and run <a href="https://tacoms-inc.com" target="_blank">tacoms</a>, where we help Japan's restaurants build profitable businesses and thrive on a global stage.</p>
     <p>I enrolled at the University of Tokyo in 2018, but soon got hooked on virtual reality and the startup world, and worked at a few startups. Then I dropped out and founded tacoms in 2019 to build a "Japanese DoorDash." After delivering a lot of orders, we pivoted to backing restaurants themselves.</p>
-  </div>
+  </section>
+  <section>
+    <h2>Invent for 5 meters</h2>
+    <p>Because everyone at the company is investing precious hours of their lives, we put everything we have into creating genuinely new value and services for the world, not just improving what already exists.</p>
+    <p>If the company ever hits a hard stretch as it grows, the way through will always be to focus on building the products and services the world actually needs.</p>
+    <p>Invention always starts with the one user in front of us: understanding them deeply and working with them to solve their problems and frustrations.</p>
+    <p>We believe our company exists to bring joy and a sense of wow to that one person we truly want to serve, so that they say, "This is the product I've been waiting for."</p>
+  </section>
 </Base>
 <style>
   .about { display: flow-root; }
+  .about h2 { margin-top: 0; }
   .portrait { display: block; margin-bottom: 1em; }
   @media (min-width: 640px) {
     .portrait { float: right; width: 180px; height: 180px; margin: 0.3em 0 1em 32px; }
