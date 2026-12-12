@@ -13,9 +13,9 @@ export const t = {
     posts: 'Posts',
   },
   ja: {
-    name: '宮本 晴太',
+    name: 'Seita Miyamoto',
     about: 'About',
-    posts: '記事',
+    posts: 'Posts',
   },
 } satisfies Record<Locale, Record<string, string>>;
 
