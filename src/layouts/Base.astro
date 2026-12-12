@@ -47,6 +47,9 @@ const hasPage = (to: Locale) => !alternates || to in alternates;
       .name, h1 { font-size: 19px; font-weight: 600; margin: 0; }
       h2, h3 { font-size: 1em; margin: 2em 0 0.6em; }
       img { max-width: 100%; }
+      .about { display: flow-root; }
+      .portrait { display: block; margin-bottom: 1em; }
+      @media (min-width: 640px) { .portrait { float: right; width: 180px; height: 180px; margin: 0.3em 0 1em 32px; } }
       pre { overflow-x: auto; font-size: 14px; }
       .posts { list-style: none; padding: 0; margin: 0.6em 0 0; }
       .posts li { display: flex; gap: 1.2em; margin-bottom: 0.3em; }
